@@ -19,8 +19,10 @@ test('build 生成的用户脚本包含元数据、lib 逻辑与导航处理', (
     assert.match(src, /==UserScript==/);
     assert.match(src, /@match\s+https:\/\/x\.com\/\*/);
     assert.match(src, /function isMediaTabHref/);
+    assert.match(src, /function resolveMediaTabHref/);
     assert.match(src, /function navigateToPhoto/);
     assert.match(src, /XMediaTabLib\.buildPhotoUrl/);
+    assert.match(src, /XMediaTabLib\.resolveMediaTabHref/);
   } finally {
     fs.rmSync(out, { force: true });
   }
